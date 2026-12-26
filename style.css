@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fbf6e9; --sheet: #fffdf6; --ink: #22293a; --soft: #5a6072; --gold: #b08a3a; --link: #1d428c; --line: #eadcb8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0b1430; --sheet: #111d40; --ink: #f3ecd9; --soft: #b9bdcd; --gold: #e8c878; --link: #f0d184; --line: #2b3a68; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+/* Serlevha: the piece is symmetric, so it repeats without a seam. */
+.serlevha { height: 262px; background: url(img/serlevha.svg) center top / 390px 262px repeat-x; }
+header { text-align: center; padding: 0 24px; }
+header img { width: 84px; height: 84px; border-radius: 19px; display: block; margin: 0 auto 14px; }
+h1, h2 { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; font-weight: 600; text-wrap: balance; }
+h1 { font-size: 40px; line-height: 1.15; margin: 0 0 6px; }
+header p { margin: 0; color: var(--soft); }
+nav { display: flex; justify-content: center; gap: 28px; margin: 18px 0 32px; }
+nav a { padding: 8px 2px; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a[aria-current] { border-color: var(--gold); color: var(--ink); }
+main { position: relative; max-width: 720px; margin: 0 auto 64px; padding: 20px 48px 190px; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+main::before, main::after { content: ""; position: absolute; bottom: 12px; width: 170px; height: 170px; background: url(img/kosebent.svg) center / contain no-repeat; pointer-events: none; }
+main::before { left: 12px; transform: scaleY(-1); }
+main::after { right: 12px; transform: scale(-1); }
+h2 { font-size: 24px; line-height: 1.25; margin: 32px 0 8px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--gold); }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+details p { color: var(--ink); }
+footer { padding: 22px 24px 48px; text-align: center; color: var(--soft); font-size: 14px; }
+.zencerek { height: 26px; background: url(img/zencerek.svg) center / auto 26px repeat-x; }
+@media (max-width: 600px) {
+  .serlevha { background-size: max(100vw, 390px) auto; height: max(67.2vw, 262px); }
+  h1 { font-size: 34px; }
+  main { margin: 0 12px 40px; padding: 12px 22px 140px; }
+  main::before, main::after { width: 124px; height: 124px; bottom: 8px; }
+}
